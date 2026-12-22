@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig, useInView, useReducedMotion } from "framer-motion";
 import { Avatar, type Mood } from "./Avatar";
 import { certifications, skillEvidence, type SkillCat } from "@/lib/site";
+import { DrawLine, RevealText } from "./motion";
 
 // Pyramid, top row first. The avatar stands on the single top crate.
 const ROWS = [
@@ -70,9 +71,10 @@ export function Skills() {
 
     return (
         <MotionConfig reducedMotion="user">
-            <section id="skills" className="scroll-mt-20 overflow-hidden border-t border-line">
+            <section id="skills" className="scroll-mt-20 overflow-hidden">
+                <DrawLine />
                 <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-                    <h2 className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Tech stack, with receipts</h2>
+                    <RevealText className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Tech stack, with receipts</RevealText>
                     <p className="mt-4 max-w-xl text-lg text-muted">Every crate is something I&apos;ve used on real work. Tap one to see where.</p>
 
                     <div className="mt-14 grid items-end gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">

@@ -1,15 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/site";
+import { DrawLine, Reveal, RevealText } from "./motion";
 
 export function Projects() {
     return (
-        <section id="projects" className="scroll-mt-20 border-t border-line">
+        <section id="projects" className="scroll-mt-20">
+            <DrawLine />
             <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-                <h2 className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Projects</h2>
+                <RevealText className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Projects</RevealText>
                 <p className="mt-4 max-w-xl text-lg text-muted">Detection work from before and alongside the day job.</p>
 
                 <ul className="mt-14 border-t border-line">
-                    {projects.map((p) => {
+                    {projects.map((p, i) => {
                         const inner = (
                             <>
                                 <div className="md:col-span-5">
@@ -29,21 +31,26 @@ export function Projects() {
                             </>
                         );
                         return (
-                            <li key={p.title} className="border-b border-line">
+                            <Reveal as="li" key={p.title} delay={i * 0.08} className="group/row relative border-b border-line">
+                                {/* panel that sweeps in behind the row on hover */}
+                                <span
+                                    aria-hidden
+                                    className="pointer-events-none absolute inset-0 -z-0 origin-left scale-x-0 bg-panel transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:scale-x-100"
+                                />
                                 {p.link ? (
                                     <a
                                         href={p.link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group grid gap-3 py-8 md:grid-cols-12 md:gap-10"
+                                        className="group relative grid gap-3 py-8 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid-cols-12 md:gap-10 md:hover:px-6"
                                     >
                                         {inner}
                                         <span className="sr-only">(source on GitHub, opens in a new tab)</span>
                                     </a>
                                 ) : (
-                                    <div className="grid gap-3 py-8 md:grid-cols-12 md:gap-10">{inner}</div>
+                                    <div className="relative grid gap-3 py-8 md:grid-cols-12 md:gap-10">{inner}</div>
                                 )}
-                            </li>
+                            </Reveal>
                         );
                     })}
                 </ul>

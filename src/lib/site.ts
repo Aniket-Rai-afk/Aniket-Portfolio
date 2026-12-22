@@ -6,12 +6,17 @@ export const links = {
   github: "https://github.com/Aniket-Rai-afk",
   linkedin: "https://www.linkedin.com/in/aniket-rai-694b5b244/",
   email: "aniiket2004@gmail.com",
+  instagram: "https://www.instagram.com/bytewithaniket/",
+  instagramReels: "https://www.instagram.com/bytewithaniket/reels/",
+  youtube: "https://www.youtube.com/@bytewithaniket",
+  facebook: "https://www.facebook.com/bytewithaniket",
 };
 
 export const navItems = [
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
+  { label: "Videos", href: "/#videos" },
   { label: "Skills", href: "/#skills" },
   { label: "Writing", href: "/blogs" },
   { label: "Roadmap", href: links.roadmap, external: true },
@@ -271,5 +276,48 @@ export const skillEvidence: { skill: string; short: string; cat: SkillCat; uses:
     short: "Bash + Linux",
     cat: "infra",
     uses: [{ where: "File integrity monitor", what: "Nine cryptographic checks to catch unauthorised changes; cut audit time by 70%." }],
+  },
+];
+
+// ByteWithAniket: short Hinglish cybersecurity videos.
+// To show the original Reel covers, drop 9:16 images in public/videos/ and set `cover`.
+export type Episode = {
+  ep: string;
+  title: string;
+  hook: string;
+  tags: string[];
+  body: string;
+  link: string;
+  linkLabel: string;
+  cover?: string;
+};
+
+export const episodes: Episode[] = [
+  {
+    ep: "EP02",
+    title: "Hidden key, open endpoint",
+    hook: "47 requests succeeded without authentication.",
+    tags: ["API security", "Authentication", "Rate limiting"],
+    body: "I sent 47 requests to an unprotected endpoint in a controlled local test. All 47 succeeded. None were authenticated. Keeping the API key on the server solves only one part of the problem. Who can use the endpoint? How often? How much can each user consume?",
+    link: "https://www.instagram.com/reel/DgfPv4RNKLe/",
+    linkLabel: "Watch the 47-request demo",
+  },
+  {
+    ep: "EP01",
+    title: "Can a browser see your API key?",
+    hook: "Can a secret in a .env file reach the browser?",
+    tags: ["AI app security", "Frontend", "Secret management"],
+    body: "A developer puts an OpenAI API key in a .env file and assumes it stays private. I show how a value used in browser-delivered code becomes visible, and where the key belongs in a client-server design.",
+    link: "https://www.instagram.com/reel/DgXdlMFiiVB/",
+    linkLabel: "Watch the API key explainer",
+  },
+  {
+    ep: "EP03",
+    title: "Will your medical report still be private in 10 years?",
+    hook: "An OTP expires in minutes. A medical report stays sensitive for decades.",
+    tags: ["Data privacy", "Quantum computing", "Post-quantum crypto"],
+    body: "I use that contrast to explain Harvest Now, Decrypt Later, and why organisations are preparing for future threats to encrypted communications.",
+    link: "https://www.instagram.com/reel/DhNri_2CaSc/",
+    linkLabel: "Watch the privacy explainer",
   },
 ];

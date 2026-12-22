@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { Plus } from "lucide-react";
 import { jobs } from "@/lib/site";
+import { DrawLine, RevealText } from "./motion";
 
 export function Experience() {
     const [open, setOpen] = useState<Set<string>>(() => new Set(["AI Security Engineer"]));
@@ -18,10 +19,11 @@ export function Experience() {
 
     return (
         <MotionConfig reducedMotion="user">
-            <section id="experience" className="scroll-mt-20 border-t border-line">
+            <section id="experience" className="scroll-mt-20">
+                <DrawLine />
                 <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
                     <div className="flex flex-wrap items-end justify-between gap-4">
-                        <h2 className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Experience</h2>
+                        <RevealText className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Experience</RevealText>
                         <button
                             type="button"
                             onClick={() =>
@@ -34,8 +36,15 @@ export function Experience() {
                     </div>
 
                     <div className="mt-12 border-t border-line">
-                        {jobs.map((job) => (
-                            <article key={job.company} className="border-b border-line">
+                        {jobs.map((job, ji) => (
+                            <motion.article
+                                key={job.company}
+                                className="border-b border-line"
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: ji * 0.06 }}
+                            >
                                 {job.roles.map((role, i) => {
                                     const isOpen = open.has(role.title);
                                     const id = `role-${role.title.replace(/\W+/g, "-").toLowerCase()}`;
@@ -96,7 +105,7 @@ export function Experience() {
                                         </div>
                                     );
                                 })}
-                            </article>
+                            </motion.article>
                         ))}
                     </div>
                 </div>

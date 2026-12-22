@@ -5,6 +5,7 @@ import emailjs from "@emailjs/browser";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Avatar, type Mood } from "./Avatar";
 import { links } from "@/lib/site";
+import { DrawLine, RevealText } from "./motion";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -80,12 +81,13 @@ export function Contact() {
     };
 
     return (
-        <section id="contact" className="scroll-mt-20 border-t border-line">
+        <section id="contact" className="scroll-mt-20">
+            <DrawLine />
             <div className="mx-auto grid max-w-6xl gap-16 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
                 <div>
-                    <h2 className="font-wide text-[clamp(3.4rem,9vw,6.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-ink">
+                    <RevealText stagger={0.12} className="font-wide text-[clamp(3.4rem,9vw,6.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-ink">
                         Say hi.
-                    </h2>
+                    </RevealText>
                     <p className="mt-7 max-w-md text-lg leading-relaxed text-ink/80">
                         Hiring for AI security, detection engineering or SecOps automation? Want a second pair of eyes on an LLM feature before it ships? I reply to every message.
                     </p>

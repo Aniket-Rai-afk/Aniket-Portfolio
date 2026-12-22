@@ -39,7 +39,7 @@ const person = {
         "Self-hosted LLMs (vLLM)",
         "Model Context Protocol (MCP)",
     ],
-    sameAs: [links.github, links.linkedin, links.roadmap],
+    sameAs: [links.github, links.linkedin, links.roadmap, links.instagram, links.youtube, links.facebook],
 };
 
 export const personLd = { "@context": "https://schema.org", ...person };
