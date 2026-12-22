@@ -8,7 +8,6 @@ export const links = {
   email: "aniiket2004@gmail.com",
   instagram: "https://www.instagram.com/bytewithaniket/",
   instagramReels: "https://www.instagram.com/bytewithaniket/reels/",
-  youtube: "https://www.youtube.com/@bytewithaniket",
   facebook: "https://www.facebook.com/bytewithaniket",
 };
 

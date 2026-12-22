@@ -18,13 +18,6 @@ function InstagramMark() {
         </svg>
     );
 }
-function YouTubeMark() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" fill="currentColor">
-            <path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3L10 15Z" />
-        </svg>
-    );
-}
 function FacebookMark() {
     return (
         <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" fill="currentColor">
@@ -35,7 +28,6 @@ function FacebookMark() {
 
 const channels = [
     { label: "Instagram", handle: "@bytewithaniket", href: links.instagram, Icon: InstagramMark },
-    { label: "YouTube", handle: "@bytewithaniket", href: links.youtube, Icon: YouTubeMark },
     { label: "Facebook", handle: "ByteWithAniket", href: links.facebook, Icon: FacebookMark },
 ];
 

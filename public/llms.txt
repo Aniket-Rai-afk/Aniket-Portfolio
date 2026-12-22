@@ -12,7 +12,7 @@ Key facts:
 - Education: B.Tech Computer Science and Engineering, VIT Vellore (2021–2025)
 - Certifications: Certified Ethical Hacker (CEH, 2024); AWS IAM & Cloud Security Specialization (2026); CompTIA SecAI+ in progress
 - Location: Noida, Uttar Pradesh, India. Open to new roles.
-- Creator of ByteWithAniket: short Hinglish (Hindi and English) cybersecurity videos on AI application security, API security and digital privacy, on Instagram (@bytewithaniket), YouTube and Facebook.
+- Creator of ByteWithAniket: short Hinglish (Hindi and English) cybersecurity videos on AI application security, API security and digital privacy, on Instagram (@bytewithaniket) and Facebook.
 - Contact: aniiket2004@gmail.com
 
 ## Pages
@@ -24,7 +24,7 @@ Key facts:
 ## Videos (ByteWithAniket)
 
 - [Instagram @bytewithaniket](https://www.instagram.com/bytewithaniket/)
-- [YouTube @bytewithaniket](https://www.youtube.com/@bytewithaniket)
+- [Facebook ByteWithAniket](https://www.facebook.com/bytewithaniket)
 - [EP01: Can a browser see your API key?](https://www.instagram.com/reel/DgXdlMFiiVB/): why a key in browser-delivered code is visible, and where it belongs
 - [EP02: Hidden key, open endpoint](https://www.instagram.com/reel/DgfPv4RNKLe/): 47 unauthenticated requests to an open endpoint in a controlled test; authentication and rate limiting for AI apps
 - [EP03: Will your medical report still be private in 10 years?](https://www.instagram.com/reel/DhNri_2CaSc/): Harvest Now, Decrypt Later and post-quantum cryptography
