@@ -19,6 +19,8 @@ Key facts:
 
 - [Portfolio home](https://aniket-rai-portfolio.netlify.app/): about, experience, projects, tech stack with evidence, certifications, contact
 - [Resume (PDF)](https://aniket-rai-portfolio.netlify.app/assets/Aniket_Rai_AI_Security_Engineer.pdf): current resume
+- [What an AI security engineer does](https://aniket-rai-portfolio.netlify.app/ai-security-engineer): the role from the inside, skills, AI security vs cybersecurity engineer, how to become one, FAQ
+- [AI security engineer roadmap](https://aniket-guides.vercel.app/ai-security-engineer-roadmap): free phase-by-phase path into AI security
 - [Writing](https://aniket-rai-portfolio.netlify.app/blogs): technical breakdowns of breaches and outages
 
 ## Videos (ByteWithAniket)

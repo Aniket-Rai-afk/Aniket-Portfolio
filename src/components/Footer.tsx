@@ -8,6 +8,7 @@ export function Footer() {
                     © {new Date().getFullYear()} Aniket Rai, AI Security Engineer. Noida, India.
                 </p>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                    <li><a className="hover:text-ink" href="/ai-security-engineer">What an AI security engineer does</a></li>
                     <li><a className="hover:text-ink" href={links.roadmap} target="_blank" rel="noopener noreferrer">Cybersecurity roadmap</a></li>
                     <li><a className="hover:text-ink" href="/blogs">Writing</a></li>
                     <li><a className="hover:text-ink" href={links.resume} target="_blank" rel="noopener noreferrer">Resume</a></li>

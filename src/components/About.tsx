@@ -37,7 +37,11 @@ export function About() {
                             <a href={links.roadmap} target="_blank" rel="noopener noreferrer" className="text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal">
                                 cybersecurity engineer roadmap
                             </a>{" "}
-                            for people starting out.
+                            for people starting out, and a plain explanation of{" "}
+                            <a href="/ai-security-engineer" className="text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal">
+                                what an AI security engineer does
+                            </a>
+                            .
                         </p>
                     </Reveal>
                 </div>

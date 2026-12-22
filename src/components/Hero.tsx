@@ -48,10 +48,9 @@ export function Hero() {
                             Open to new roles
                         </motion.p>
 
-                        <h1
-                            aria-label={NAME}
-                            className="font-wide text-[clamp(3.2rem,10vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-ink"
-                        >
+                        {/* Name and role share the h1: the page is about both */}
+                        <h1 aria-label={`${NAME}, AI Security Engineer`}>
+                        <span className="block font-wide text-[clamp(3.2rem,10vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-ink">
                             {NAME.split(" ").map((word, wi, all) => {
                                 const offset = all.slice(0, wi).join(" ").length + (wi ? 1 : 0);
                                 return (
@@ -74,11 +73,11 @@ export function Hero() {
                                     </Fragment>
                                 );
                             })}
-                        </h1>
-
-                        <motion.p {...rise(0.55)} className="font-semiwide mt-4 text-[clamp(1.35rem,3vw,2rem)] font-medium text-signal">
+                        </span>
+                        <motion.span {...rise(0.55)} aria-hidden className="font-semiwide mt-4 block text-[clamp(1.35rem,3vw,2rem)] font-medium text-signal">
                             AI Security Engineer
-                        </motion.p>
+                        </motion.span>
+                        </h1>
                         <motion.p {...rise(0.68)} className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80">
                             I build AI agents that triage security alerts, and the guardrails that keep analysts in control.
                         </motion.p>

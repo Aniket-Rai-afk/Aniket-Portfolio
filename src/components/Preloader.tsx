@@ -75,8 +75,7 @@ export function Preloader() {
 
                         <div className="overflow-hidden">
                             <motion.p
-                                initial={{ y: "100%" }}
-                                animate={{ y: "0%" }}
+                                initial={false}
                                 exit={{ y: "-40%", opacity: 0 }}
                                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                                 className="font-wide text-[clamp(3rem,14vw,11rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-ink"
