@@ -1,16 +1,43 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Aniket Rai — Cybersecurity Engineer & Full-Stack Developer",
-  description: "Security engineer building secure-by-design systems with expertise in VAPT, DevSecOps, and full-stack development.",
-  keywords: ["Cybersecurity", "DevSecOps", "VAPT", "Full-Stack Developer", "React", "Python", "Aniket Rai"],
+  metadataBase: new URL("https://aniket-rai-portfolio.netlify.app"),
+  title: "Aniket Rai — AI Security Engineer",
+  description:
+    "AI Security Engineer building AI agents that triage security alerts, and the guardrails that keep analysts in control. Previously a cybersecurity engineer working on VAPT, cloud security and SIEM.",
+  keywords: [
+    "AI Security Engineer",
+    "Cybersecurity Engineer",
+    "AI alert triage",
+    "LLM evaluation",
+    "Wazuh",
+    "SIEM",
+    "XDR",
+    "Incident response",
+    "Aniket Rai",
+  ],
+  openGraph: {
+    title: "Aniket Rai — AI Security Engineer",
+    description:
+      "Building AI agents that triage security alerts, and the guardrails that keep analysts in control.",
+    url: "https://aniket-rai-portfolio.netlify.app",
+    type: "website",
+    images: ["/assets/profile.png"],
+  },
 };
 
 export default function RootLayout({
@@ -19,10 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} font-sans antialiased bg-[#0f1419] text-gray-200 overflow-x-hidden`}
-      >
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable} scroll-smooth`}>
+      <body className="font-sans antialiased">
         {children}
       </body>
     </html>

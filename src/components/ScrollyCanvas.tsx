@@ -1,98 +1,73 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useScroll, useTransform, MotionValue } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useTransform, MotionValue, useReducedMotion } from "framer-motion";
 
 const FRAME_COUNT = 192;
+const STILL_FRAME = 100;
 
-function currentFrame(index: number) {
-    return `/sequence/frame_${index.toString().padStart(2, '0')}_delay-0.067s.webp`;
+function framePath(index: number) {
+    return `/sequence/frame_${index.toString().padStart(2, "0")}_delay-0.067s.webp`;
 }
 
-export function ScrollyCanvas({ scrollYProgress }: { scrollYProgress?: MotionValue<number> }) {
+/** Draws the portrait sequence, scrubbed by `progress` (0–1). Fills its positioned parent. */
+export function ScrollyCanvas({ progress }: { progress: MotionValue<number> }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const [images, setImages] = useState<HTMLImageElement[]>([]);
-
-    // Use global scroll if not provided
-    const globalScroll = useScroll();
-    const progress = (scrollYProgress || globalScroll.scrollYProgress) as MotionValue<number>;
-
-    const frameIndex = useTransform(progress, [0, 1], [0, FRAME_COUNT - 1]) as MotionValue<number>;
+    const reduceMotion = useReducedMotion();
+    const frameIndex = useTransform(progress, [0, 1], [0, FRAME_COUNT - 1]);
 
     useEffect(() => {
-        const loadedImages: HTMLImageElement[] = [];
-        for (let i = 0; i < FRAME_COUNT; i++) {
+        const images: HTMLImageElement[] = [];
+        if (reduceMotion) {
             const img = new Image();
-            img.src = currentFrame(i);
-            loadedImages.push(img);
-        }
-        // eslint-disable-next-line
-        setImages(loadedImages);
-    }, []);
-
-    useEffect(() => {
-        if (images.length === 0) return;
-
-        let animationFrameId: number;
-
-        const setSize = () => {
-            if (canvasRef.current) {
-                canvasRef.current.width = window.innerWidth;
-                canvasRef.current.height = window.innerHeight;
-                render(); // Trigger a render after resize
+            img.src = framePath(STILL_FRAME);
+            images.push(img);
+        } else {
+            for (let i = 0; i < FRAME_COUNT; i++) {
+                const img = new Image();
+                img.src = framePath(i);
+                images.push(img);
             }
-        };
+        }
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        let raf = 0;
 
-        const render = () => {
-            const canvas = canvasRef.current;
-            const ctx = canvas?.getContext("2d");
-            if (!canvas || !ctx) return;
-
-            const currentIdx = Math.floor(frameIndex.get());
-            const img = images[currentIdx];
-
-            if (!img || !img.complete) {
-                animationFrameId = requestAnimationFrame(render);
+        const draw = () => {
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            const idx = images.length === 1 ? 0 : Math.min(images.length - 1, Math.floor(frameIndex.get()));
+            const img = images[idx];
+            if (!img || !img.complete || img.naturalWidth === 0) {
+                raf = requestAnimationFrame(draw);
                 return;
             }
-
-            const hRatio = canvas.width / img.width;
-            const vRatio = canvas.height / img.height;
-            const ratio = Math.max(hRatio, vRatio);
-
-            const centerShift_x = (canvas.width - img.width * ratio) / 2;
-            const centerShift_y = (canvas.height - img.height * ratio) / 2;
-
+            const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
+            const w = img.width * ratio;
+            const h = img.height * ratio;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(
-                img,
-                0, 0, img.width, img.height,
-                centerShift_x, centerShift_y, img.width * ratio, img.height * ratio
-            );
+            ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
         };
 
-        setSize();
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = canvas.clientWidth * dpr;
+            canvas.height = canvas.clientHeight * dpr;
+            draw();
+        };
 
+        resize();
         const unsubscribe = frameIndex.on("change", () => {
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
-            animationFrameId = requestAnimationFrame(render);
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(draw);
         });
-
-        window.addEventListener("resize", setSize);
-
+        window.addEventListener("resize", resize);
         return () => {
             unsubscribe();
-            window.removeEventListener("resize", setSize);
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            window.removeEventListener("resize", resize);
+            cancelAnimationFrame(raf);
         };
-    }, [images, frameIndex]);
+    }, [reduceMotion, frameIndex]);
 
-    return (
-        <div className="fixed inset-0 w-full h-full -z-50 bg-[#121212] pointer-events-none">
-            <canvas
-                ref={canvasRef}
-                className="absolute inset-0 w-full h-full object-cover"
-            />
-        </div>
-    );
+    return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />;
 }

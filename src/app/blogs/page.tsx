@@ -1,13 +1,21 @@
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
 import { BlogSection } from "@/components/ui/blog-section";
 import { Footer } from "@/components/Footer";
 
+export const metadata: Metadata = {
+    title: "Writing — Aniket Rai",
+    description: "Technical breakdowns of breaches, outages and network engineering by Aniket Rai.",
+};
+
 export default function BlogsPage() {
     return (
-        <main className="min-h-screen bg-[#0f1419] text-gray-200 selection:bg-[#3b82f6] selection:text-white flex flex-col">
-            <div className="flex-1 w-full pt-20">
+        <>
+            <Navbar />
+            <main className="relative flex min-h-screen flex-col pt-20">
                 <BlogSection />
-            </div>
+            </main>
             <Footer />
-        </main>
+        </>
     );
 }

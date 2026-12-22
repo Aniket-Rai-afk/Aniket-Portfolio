@@ -4,25 +4,19 @@ import { Footer } from '@/components/Footer';
 
 export default function BlogPost() {
   return (
-    <main className="min-h-screen bg-[#0f1419] text-gray-200 flex flex-col items-center overflow-x-hidden selection:bg-[#3b82f6] selection:text-white pt-24">
+    <main className="min-h-screen bg-[#0b1222] text-gray-200 flex flex-col items-center overflow-x-hidden selection:bg-[#5b8cff] selection:text-white pt-24">
       <Navbar />
       <div className="w-full relative z-10 max-w-4xl mx-auto px-6 py-10 blog-content-wrapper">
         <div dangerouslySetInnerHTML={{ __html: `
         <header class="article-header">
             <div class="article-meta">
                 <span class="blog-tag">Networking</span>
-                <span><i class="fa-regular fa-calendar"></i> Oct 15, 2025</span>
-                <span id="read-time"><i class="fa-regular fa-clock"></i> 6 min read</span>
+                <span>Oct 15, 2025</span>
+                <span id="read-time">6 min read</span>
             </div>
             <h1 class="article-title">How NASA Routes Internet in Space — The Real Engineering Behind Delay-Tolerant
                 Networking</h1>
         </header>
-
-        <!-- TOC -->
-        <nav class="toc">
-            <h4>Table of Contents</h4>
-            <ul id="toc-list"></ul>
-        </nav>
 
         <div class="article-content">
             <p>When people talk about “Internet in space,” they usually imagine a Wi-Fi router on a satellite. The real
@@ -105,21 +99,21 @@ export default function BlogPost() {
     ` }} />
       </div>
       <style dangerouslySetInnerHTML={{ __html: `
-        .blog-content-wrapper { font-family: 'Inter', sans-serif; }
+        .blog-content-wrapper { font-family: var(--font-archivo), sans-serif; }
         .blog-content-wrapper h1 { font-size: 2.2rem; font-weight: 800; color: white; margin-bottom: 2rem; line-height: 1.25; padding-top: 1rem; }
         .blog-content-wrapper h2 { font-size: 1.6rem; font-weight: 700; color: white; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
-        .blog-content-wrapper h3 { font-size: 1.3rem; font-weight: 600; color: #06b6d4; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+        .blog-content-wrapper h3 { font-size: 1.3rem; font-weight: 600; color: #ff7a3d; margin-top: 1.5rem; margin-bottom: 0.8rem; }
         .blog-content-wrapper p { margin-bottom: 1.5rem; line-height: 1.8; color: #cbd5e1; font-size: 1.05rem; }
-        .blog-content-wrapper a { color: #3b82f6; text-decoration: underline; text-underline-offset: 4px; }
-        .blog-content-wrapper a:hover { color: #60a5fa; }
+        .blog-content-wrapper a { color: #5b8cff; text-decoration: underline; text-underline-offset: 4px; }
+        .blog-content-wrapper a:hover { color: #8aaeff; }
         .blog-content-wrapper ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1; font-size: 1.05rem; line-height: 1.8; }
         .blog-content-wrapper li { margin-bottom: 0.5rem; }
-        .blog-content-wrapper blockquote { border-left: 4px solid #3b82f6; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; color: #94a3b8; background: rgba(59,130,246,0.05); padding: 1rem; border-radius: 0.5rem; }
+        .blog-content-wrapper blockquote { border-left: 4px solid #5b8cff; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; color: #94a3b8; background: rgba(91,140,255,0.05); padding: 1rem; border-radius: 0.5rem; }
         .blog-content-wrapper strong { color: white; font-weight: 600; }
-        .blog-tag { display: inline-block; background: rgba(6,182,212,0.1); color: #06b6d4; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.5rem; }
+        .blog-tag { display: inline-block; background: rgba(255,122,61,0.1); color: #ff7a3d; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.5rem; }
         .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem; flex-wrap: wrap; }
         .article-header { margin-bottom: 2.5rem; }
-        .toc { background: #1a222a; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; }
+        .toc { background: #121b2f; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; }
         .toc h4 { font-size: 1.1rem; font-weight: 600; color: white; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
         .references h3 { margin-bottom: 1rem; color: white; border-bottom: 0; }
         .references ul { font-size: 0.95rem; }

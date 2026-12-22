@@ -1,46 +1,78 @@
 @import "tailwindcss";
 
+/*
+  Palette is taken from the hero portrait's lighting:
+  night  — the blue backdrop the portrait sits in
+  ember  — the orange key light: threats, alerts, the attacker's side
+  signal — the blue rim light: AI, defense, links
+*/
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+
+  --color-night: #0b1222;
+  --color-panel: #121b2f;
+  --color-line: #24314d;
+  --color-ink: #e8ebf2;
+  --color-muted: #8e99b0;
+  --color-ember: #ff7a3d;
+  --color-signal: #5b8cff;
 }
 
-:root {
-  --bg-primary: #121212;
-  --bg-secondary: #1a222a;
-  --bg-tertiary: #252f3a;
-  --color-primary: #3b82f6;
-  /* Blue for trust/tech */
-  --color-secondary: #06b6d4;
-  /* Cyan/Neon for security */
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
+html {
+  background: var(--color-night);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-sans), sans-serif;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
   overflow-x: hidden;
 }
 
+/* Wide cut of Archivo for display type */
+.font-wide {
+  font-variation-settings: "wdth" 125;
+}
+.font-semiwide {
+  font-variation-settings: "wdth" 112;
+}
+
 ::selection {
-  background-color: var(--color-primary);
-  color: white;
+  background-color: var(--color-ember);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--color-night);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-tertiary);
+  background: var(--color-line);
   border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
