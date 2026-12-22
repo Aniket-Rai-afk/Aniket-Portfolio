@@ -1,47 +1,106 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { Plus } from "lucide-react";
 import { jobs } from "@/lib/site";
 
 export function Experience() {
+    const [open, setOpen] = useState<Set<string>>(() => new Set(["AI Security Engineer"]));
+
+    const toggle = (title: string) =>
+        setOpen((prev) => {
+            const next = new Set(prev);
+            if (next.has(title)) next.delete(title);
+            else next.add(title);
+            return next;
+        });
+
     return (
-        <section id="experience" className="scroll-mt-20 border-t border-line">
-            <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-                <h2 className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Experience</h2>
+        <MotionConfig reducedMotion="user">
+            <section id="experience" className="scroll-mt-20 border-t border-line">
+                <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+                    <div className="flex flex-wrap items-end justify-between gap-4">
+                        <h2 className="font-semiwide text-4xl font-bold tracking-tight text-ink md:text-5xl">Experience</h2>
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setOpen((prev) => (prev.size > 0 ? new Set() : new Set(jobs.flatMap((j) => j.roles.map((r) => r.title)))))
+                            }
+                            className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
+                        >
+                            {open.size > 0 ? "Collapse all" : "Expand all"}
+                        </button>
+                    </div>
 
-                <div className="mt-14 divide-y divide-line border-y border-line">
-                    {jobs.map((job) => (
-                        <article key={job.company} className="grid gap-6 py-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12">
-                            <h3 className="font-semiwide text-xl font-semibold text-ink md:text-2xl">{job.company}</h3>
-
-                            <ol className="space-y-10">
+                    <div className="mt-12 border-t border-line">
+                        {jobs.map((job) => (
+                            <article key={job.company} className="border-b border-line">
                                 {job.roles.map((role, i) => {
-                                    const tone = role.current ? "text-signal" : job.roles.length > 1 ? "text-ember" : "text-ink";
-                                    const dot = role.current ? "bg-signal" : job.roles.length > 1 ? "bg-ember" : "bg-muted";
+                                    const isOpen = open.has(role.title);
+                                    const id = `role-${role.title.replace(/\W+/g, "-").toLowerCase()}`;
+                                    const accent = role.current ? "text-signal" : job.roles.length > 1 ? "text-ember" : "text-ink";
                                     return (
-                                        <li key={role.title} className="relative pl-7">
-                                            <span aria-hidden className={`absolute left-0 top-2.5 h-2.5 w-2.5 rounded-full ${dot}`} />
-                                            {i < job.roles.length - 1 && (
-                                                <span aria-hidden className="absolute left-[4.5px] top-6 -bottom-8 w-px bg-gradient-to-b from-signal to-ember" />
-                                            )}
-                                            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                                <p className={`text-lg font-semibold ${tone}`}>{role.title}</p>
-                                                <p className="font-mono text-sm text-muted">
-                                                    {role.dates}
+                                        <div key={role.title}>
+                                            {i > 0 && (
+                                                <p className="flex items-center gap-3 pb-1 pl-0 text-sm text-muted md:pl-[13.5rem]">
+                                                    <span aria-hidden className="h-px w-8 bg-gradient-to-r from-signal to-ember" />
+                                                    Moved into AI security, October 2026
                                                 </p>
-                                            </div>
-                                            <ul className="mt-4 space-y-2.5">
-                                                {role.points.map((pt) => (
-                                                    <li key={pt} className="max-w-[68ch] leading-relaxed text-muted">
-                                                        {pt}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </li>
+                                            )}
+                                            <h3>
+                                                <button
+                                                    type="button"
+                                                    aria-expanded={isOpen}
+                                                    aria-controls={id}
+                                                    onClick={() => toggle(role.title)}
+                                                    className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-1 py-7 text-left md:grid-cols-[12rem_minmax(0,1fr)_auto]"
+                                                >
+                                                    <span className="font-mono text-sm text-muted md:pt-1.5">{role.dates}</span>
+                                                    <span className="col-start-1 row-start-2 md:col-start-2 md:row-start-1">
+                                                        <span className={`block text-xl font-semibold md:text-2xl ${accent}`}>{role.title}</span>
+                                                        <span className="mt-1 block text-ink/85">{job.company}</span>
+                                                        <span className="mt-2 block max-w-[60ch] leading-relaxed text-muted">{role.summary}</span>
+                                                    </span>
+                                                    <motion.span
+                                                        aria-hidden
+                                                        animate={{ rotate: isOpen ? 45 : 0 }}
+                                                        transition={{ duration: 0.2 }}
+                                                        className="col-start-2 row-span-2 row-start-1 mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-ink group-hover:text-ink md:col-start-3"
+                                                    >
+                                                        <Plus size={16} />
+                                                    </motion.span>
+                                                </button>
+                                            </h3>
+                                            <AnimatePresence initial={false}>
+                                                {isOpen && (
+                                                    <motion.div
+                                                        id={id}
+                                                        initial={{ height: 0, opacity: 0 }}
+                                                        animate={{ height: "auto", opacity: 1 }}
+                                                        exit={{ height: 0, opacity: 0 }}
+                                                        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                                                        className="overflow-hidden"
+                                                    >
+                                                        <ul className="space-y-3 pb-8 md:pl-[13.5rem]">
+                                                            {role.points.map((pt) => (
+                                                                <li key={pt} className="relative max-w-[68ch] pl-5 leading-relaxed text-ink/80">
+                                                                    <span aria-hidden className={`absolute left-0 top-[0.7em] h-1 w-2 rounded-full ${role.current ? "bg-signal" : "bg-ember"}`} />
+                                                                    {pt}
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        </div>
                                     );
                                 })}
-                            </ol>
-                        </article>
-                    ))}
+                            </article>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </MotionConfig>
     );
 }

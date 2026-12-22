@@ -19,6 +19,7 @@ export const navItems = [
 
 export type Role = {
   title: string;
+  summary: string;
   dates: string;
   current?: boolean;
   points: string[];
@@ -36,6 +37,7 @@ export const jobs: Job[] = [
     roles: [
       {
         title: "AI Security Engineer",
+        summary: "Building AI agents that triage security alerts, and keeping them on a short leash.",
         dates: "Oct 2026 – present",
         current: true,
         points: [
@@ -48,6 +50,7 @@ export const jobs: Job[] = [
       },
       {
         title: "Cybersecurity Engineer",
+        summary: "SIEM rollout, incident response and cloud network security for production systems.",
         dates: "Nov 2025 – Oct 2026",
         points: [
           "Deployed Wazuh SIEM across four production hosts and tested custom detection rules for Kafka, Redis, Docker and SSRF.",
@@ -63,6 +66,7 @@ export const jobs: Job[] = [
     roles: [
       {
         title: "Chairperson",
+        summary: "Ran a 1,500-member technical club, its hackathons and security workshops.",
         dates: "Jan 2024 – Jan 2025",
         points: [
           "Led a technical community of 1,500+ members and organised hackathons, security workshops and training programmes.",
@@ -75,6 +79,7 @@ export const jobs: Job[] = [
     roles: [
       {
         title: "Network & Infrastructure Intern",
+        summary: "Segmented the network into five zones and patched systems.",
         dates: "Aug 2023",
         points: ["Implemented network segmentation across five zones and applied operating system security patches."],
       },
@@ -85,6 +90,7 @@ export const jobs: Job[] = [
     roles: [
       {
         title: "Junior Cybersecurity Analyst Intern",
+        summary: "Web application testing against the OWASP Top 10.",
         dates: "Dec 2022 – Feb 2023",
         points: ["Tested four web applications against the OWASP Top 10 and documented fixes for 28+ vulnerabilities."],
       },
@@ -140,14 +146,6 @@ export const projects = [
   },
 ];
 
-export const skills = [
-  { group: "AI and automation", items: "LLM evaluation, prompt engineering, vLLM, Python, FastAPI, REST APIs" },
-  { group: "AI integrations", items: "Model Context Protocol (MCP) connectors, structured JSON outputs, self-hosted LLMs" },
-  { group: "Security operations", items: "Alert triage, detection engineering, Wazuh, OpenSearch, incident response, SIEM, XDR" },
-  { group: "Cloud and infrastructure", items: "AWS EC2, IAM, Linux, Bash, firewalls, pfSense, Suricata, Tailscale, network segmentation" },
-  { group: "Offensive and risk", items: "VAPT, OWASP Top 10, vulnerability assessment, least privilege, ISO 27001 reporting" },
-];
-
 export const certifications = [
   { name: "CompTIA SecAI+ (CY0-001)", issuer: "CompTIA", date: "In progress", inProgress: true },
   { name: "AWS IAM & Cloud Security Specialization", issuer: "Amazon Web Services", date: "2026" },
@@ -168,4 +166,81 @@ export const roadmapPhases = [
   "Incident response",
   "Web security",
   "SOC & architecture",
+];
+
+// Each skill points at where it was actually used.
+export const skillEvidence: { skill: string; uses: { where: string; what: string }[] }[] = [
+  {
+    skill: "Wazuh",
+    uses: [
+      { where: "AI Security Engineer", what: "The triage pipeline ingests live Wazuh alerts, more than 10,000 so far." },
+      { where: "Cybersecurity Engineer", what: "Deployed Wazuh across four production hosts with custom rules for Kafka, Redis, Docker and SSRF." },
+    ],
+  },
+  {
+    skill: "LLM evaluation",
+    uses: [
+      { where: "AI Security Engineer", what: "Built a 40-alert review set to measure triage accuracy, and designed an A/B test for revised prompts." },
+    ],
+  },
+  {
+    skill: "AI guardrails",
+    uses: [
+      { where: "AI Security Engineer", what: "Restricted agents to classification and reporting so analysts keep control of containment." },
+      { where: "AI Security Engineer", what: "Added API authentication and audit logs when inference moved to self-hosted models." },
+    ],
+  },
+  {
+    skill: "Self-hosted LLMs",
+    uses: [{ where: "AI Security Engineer", what: "Moved AI inference off third-party APIs onto self-hosted models (vLLM) during the on-premises migration." }],
+  },
+  {
+    skill: "Python and FastAPI",
+    uses: [
+      { where: "AI Security Engineer", what: "The alert pipeline: ingestion, deduplication, normalisation of six formats, and agent orchestration." },
+      { where: "Malware classifier", what: "Feature extraction and a scikit-learn model, 95% accuracy on 10,000+ samples." },
+    ],
+  },
+  {
+    skill: "Incident response",
+    uses: [{ where: "Cybersecurity Engineer", what: "Investigated a Kafka Connect SSRF incident, mapped it to MITRE ATT&CK and wrote the timeline and remediation." }],
+  },
+  {
+    skill: "Detection engineering",
+    uses: [{ where: "Cybersecurity Engineer", what: "Wrote and tested custom detection rules for Kafka, Redis, Docker and server-side request forgery." }],
+  },
+  {
+    skill: "Threat intelligence",
+    uses: [{ where: "AI Security Engineer", what: "Every alert IP is enriched with AbuseIPDB reputation before an agent sees it." }],
+  },
+  {
+    skill: "Network segmentation",
+    uses: [
+      { where: "AI Security Engineer", what: "VLANs and default-deny rules separating management, application and storage traffic for on-prem AI." },
+      { where: "Coal India", what: "Segmented the network into five zones." },
+      { where: "Cybersecurity Engineer", what: "pfSense, HAProxy and Suricata IDS on AWS for a digital lender." },
+    ],
+  },
+  {
+    skill: "AWS and IAM",
+    uses: [
+      { where: "Cybersecurity Engineer", what: "VAPT across AWS environments; scoped IAM permissions for Route 53 certificate validation." },
+      { where: "Certifications", what: "AWS IAM & Cloud Security Specialization, 2026." },
+    ],
+  },
+  {
+    skill: "Machine learning",
+    uses: [
+      { where: "IoT anomaly detection", what: "Streaming detection with CluStream and Page-Hinkley: 97% detection, over 87% precision." },
+      { where: "Malware classifier", what: "95% accuracy on 10,000+ samples, built in a team of four." },
+    ],
+  },
+  {
+    skill: "Web app testing",
+    uses: [{ where: "YHills", what: "Tested four web applications against the OWASP Top 10 and documented fixes for 28+ vulnerabilities." }],
+  },
+  {
+    skill: "Bash and Linux",
+    uses: [{ where: "File integrity monitor", what: "Nine cryptographic checks to catch unauthorised changes; cut audit time by 70%." }],
+  },
 ];

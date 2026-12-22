@@ -25,10 +25,7 @@ export function Hero() {
                 <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 md:justify-center md:px-8 md:pb-0">
                     <motion.div style={{ opacity: introOpacity, y: introY }} className="max-w-2xl">
                         <p className="mb-6 inline-flex items-center gap-2 text-sm text-muted">
-                            <span className="relative flex h-2 w-2" aria-hidden>
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                            </span>
+                            <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
                             Open to new roles
                         </p>
                         <h1 className="font-wide text-[clamp(3.2rem,10vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-ink">
@@ -49,8 +46,8 @@ export function Hero() {
                             >
                                 Download resume
                             </a>
-                            <a href="#contact" className="font-medium text-ink underline decoration-line underline-offset-8 transition-colors hover:decoration-ink">
-                                Get in touch
+                            <a href="#work" className="font-medium text-ink underline decoration-line underline-offset-8 transition-colors hover:decoration-ink">
+                                Try my alert pipeline
                             </a>
                         </div>
                     </motion.div>
