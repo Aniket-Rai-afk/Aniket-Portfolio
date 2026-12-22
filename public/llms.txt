@@ -1,0 +1,35 @@
+# Aniket Rai — AI Security Engineer
+
+> Aniket Rai is an AI Security Engineer at Clarity2Cloud Technology in Noida, India (since October 2026). He builds AI agents that triage security alerts, and the guardrails that keep analysts in control. From November 2025 to October 2026 he was a Cybersecurity Engineer at the same company, working on SIEM, VAPT, cloud security and incident response.
+
+Key facts:
+
+- Current role: AI Security Engineer, Clarity2Cloud Technology Pvt. Ltd. (October 2026 to present)
+- Previous role: Cybersecurity Engineer, Clarity2Cloud (November 2025 to October 2026)
+- Built a multi-agent XDR pipeline (Python, FastAPI, Wazuh, self-hosted LLMs) that has processed 10,000+ live Wazuh alerts: deduplication, normalisation of six alert formats, AbuseIPDB enrichment, AI triage into incident timelines. Agents can classify and report only; humans approve containment.
+- Measures AI triage with a 40-alert review set and A/B tests prompt changes.
+- Investigated a Kafka Connect SSRF incident and mapped it to MITRE ATT&CK.
+- Education: B.Tech Computer Science and Engineering, VIT Vellore (2021–2025)
+- Certifications: Certified Ethical Hacker (CEH, 2024); AWS IAM & Cloud Security Specialization (2026); CompTIA SecAI+ in progress
+- Location: Noida, Uttar Pradesh, India. Open to new roles.
+- Contact: aniiket2004@gmail.com
+
+## Pages
+
+- [Portfolio home](https://aniket-rai-portfolio.netlify.app/): about, experience, projects, tech stack with evidence, certifications, contact
+- [Resume (PDF)](https://aniket-rai-portfolio.netlify.app/assets/Aniket_Rai_AI_Security_Engineer.pdf): current resume
+- [Writing](https://aniket-rai-portfolio.netlify.app/blogs): technical breakdowns of breaches and outages
+
+## Writing
+
+- [When Identity Became the New Attack Surface: the Midnight Blizzard breach](https://aniket-rai-portfolio.netlify.app/posts/midnight-blizzard)
+- [When One Update Took Down the World: the CrowdStrike outage](https://aniket-rai-portfolio.netlify.app/posts/crowdstrike-outage)
+- [When Cloudflare Went Down: the November 2025 outage](https://aniket-rai-portfolio.netlify.app/posts/cloudflare-outage)
+- [How Starlink handles internet in low Earth orbit](https://aniket-rai-portfolio.netlify.app/posts/starlink-mesh)
+- [How NASA routes internet in space: Delay-Tolerant Networking](https://aniket-rai-portfolio.netlify.app/posts/nasa-dtn)
+
+## Related
+
+- [Cybersecurity Engineer Roadmap 2026](https://aniket-guides.vercel.app/): Aniket's free 10-phase roadmap from zero to production-ready cybersecurity engineer
+- [GitHub](https://github.com/Aniket-Rai-afk)
+- [LinkedIn](https://www.linkedin.com/in/aniket-rai-694b5b244/)

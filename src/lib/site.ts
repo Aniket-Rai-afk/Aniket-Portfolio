@@ -9,9 +9,10 @@ export const links = {
 };
 
 export const navItems = [
-  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
   { label: "Writing", href: "/blogs" },
   { label: "Roadmap", href: links.roadmap, external: true },
   { label: "Contact", href: "/#contact" },
@@ -169,9 +170,13 @@ export const roadmapPhases = [
 ];
 
 // Each skill points at where it was actually used.
-export const skillEvidence: { skill: string; uses: { where: string; what: string }[] }[] = [
+export type SkillCat = "ai" | "secops" | "infra";
+
+export const skillEvidence: { skill: string; short: string; cat: SkillCat; uses: { where: string; what: string }[] }[] = [
   {
     skill: "Wazuh",
+    short: "Wazuh",
+    cat: "secops",
     uses: [
       { where: "AI Security Engineer", what: "The triage pipeline ingests live Wazuh alerts, more than 10,000 so far." },
       { where: "Cybersecurity Engineer", what: "Deployed Wazuh across four production hosts with custom rules for Kafka, Redis, Docker and SSRF." },
@@ -179,12 +184,16 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "LLM evaluation",
+    short: "LLM evals",
+    cat: "ai",
     uses: [
       { where: "AI Security Engineer", what: "Built a 40-alert review set to measure triage accuracy, and designed an A/B test for revised prompts." },
     ],
   },
   {
     skill: "AI guardrails",
+    short: "AI guardrails",
+    cat: "ai",
     uses: [
       { where: "AI Security Engineer", what: "Restricted agents to classification and reporting so analysts keep control of containment." },
       { where: "AI Security Engineer", what: "Added API authentication and audit logs when inference moved to self-hosted models." },
@@ -192,10 +201,14 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "Self-hosted LLMs",
+    short: "vLLM",
+    cat: "ai",
     uses: [{ where: "AI Security Engineer", what: "Moved AI inference off third-party APIs onto self-hosted models (vLLM) during the on-premises migration." }],
   },
   {
     skill: "Python and FastAPI",
+    short: "Python + FastAPI",
+    cat: "ai",
     uses: [
       { where: "AI Security Engineer", what: "The alert pipeline: ingestion, deduplication, normalisation of six formats, and agent orchestration." },
       { where: "Malware classifier", what: "Feature extraction and a scikit-learn model, 95% accuracy on 10,000+ samples." },
@@ -203,18 +216,26 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "Incident response",
+    short: "Incident response",
+    cat: "secops",
     uses: [{ where: "Cybersecurity Engineer", what: "Investigated a Kafka Connect SSRF incident, mapped it to MITRE ATT&CK and wrote the timeline and remediation." }],
   },
   {
     skill: "Detection engineering",
+    short: "Detection rules",
+    cat: "secops",
     uses: [{ where: "Cybersecurity Engineer", what: "Wrote and tested custom detection rules for Kafka, Redis, Docker and server-side request forgery." }],
   },
   {
     skill: "Threat intelligence",
+    short: "Threat intel",
+    cat: "secops",
     uses: [{ where: "AI Security Engineer", what: "Every alert IP is enriched with AbuseIPDB reputation before an agent sees it." }],
   },
   {
     skill: "Network segmentation",
+    short: "Segmentation",
+    cat: "infra",
     uses: [
       { where: "AI Security Engineer", what: "VLANs and default-deny rules separating management, application and storage traffic for on-prem AI." },
       { where: "Coal India", what: "Segmented the network into five zones." },
@@ -223,6 +244,8 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "AWS and IAM",
+    short: "AWS + IAM",
+    cat: "infra",
     uses: [
       { where: "Cybersecurity Engineer", what: "VAPT across AWS environments; scoped IAM permissions for Route 53 certificate validation." },
       { where: "Certifications", what: "AWS IAM & Cloud Security Specialization, 2026." },
@@ -230,6 +253,8 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "Machine learning",
+    short: "ML",
+    cat: "ai",
     uses: [
       { where: "IoT anomaly detection", what: "Streaming detection with CluStream and Page-Hinkley: 97% detection, over 87% precision." },
       { where: "Malware classifier", what: "95% accuracy on 10,000+ samples, built in a team of four." },
@@ -237,10 +262,14 @@ export const skillEvidence: { skill: string; uses: { where: string; what: string
   },
   {
     skill: "Web app testing",
+    short: "OWASP testing",
+    cat: "secops",
     uses: [{ where: "YHills", what: "Tested four web applications against the OWASP Top 10 and documented fixes for 28+ vulnerabilities." }],
   },
   {
     skill: "Bash and Linux",
+    short: "Bash + Linux",
+    cat: "infra",
     uses: [{ where: "File integrity monitor", what: "Nine cryptographic checks to catch unauthorised changes; cut audit time by 70%." }],
   },
 ];

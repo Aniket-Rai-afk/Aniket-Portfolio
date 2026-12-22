@@ -1,10 +1,14 @@
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { JsonLd, postLd, postMetadata } from '@/lib/seo';
+
+export const metadata = postMetadata('cloudflare-outage');
 
 export default function BlogPost() {
   return (
     <main className="min-h-screen bg-[#0b1222] text-gray-200 flex flex-col items-center overflow-x-hidden selection:bg-[#5b8cff] selection:text-white pt-24">
+      <JsonLd data={postLd('cloudflare-outage')} />
       <Navbar />
       <div className="w-full relative z-10 max-w-4xl mx-auto px-6 py-10 blog-content-wrapper">
         <div dangerouslySetInnerHTML={{ __html: `

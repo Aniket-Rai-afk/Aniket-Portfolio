@@ -4,8 +4,9 @@ import { BlogSection } from "@/components/ui/blog-section";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-    title: "Writing — Aniket Rai",
-    description: "Technical breakdowns of breaches, outages and network engineering by Aniket Rai.",
+    title: "Writing",
+    alternates: { canonical: "/blogs" },
+    description: "Technical breakdowns of breaches, outages and network engineering by Aniket Rai: Midnight Blizzard, CrowdStrike, Cloudflare, Starlink and NASA DTN.",
 };
 
 export default function BlogsPage() {

@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ScrollyCanvas } from "./ScrollyCanvas";
 import { links } from "@/lib/site";
 
 export function Hero() {
@@ -17,7 +16,6 @@ export function Hero() {
     return (
         <section ref={ref} aria-label="Introduction" className="relative h-[220vh]">
             <div className="sticky top-0 h-[100svh] overflow-hidden">
-                <ScrollyCanvas progress={scrollYProgress} />
                 {/* Shade so text reads over the portrait, and the page bleeds out of the photo */}
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-night/95 via-night/55 to-transparent md:via-night/45" />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent" />
