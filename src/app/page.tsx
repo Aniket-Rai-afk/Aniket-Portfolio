@@ -30,9 +30,9 @@ export default function Home() {
                 {/* Content rises over the hero as a sheet; it stays slightly translucent so the portrait keeps moving faintly behind it */}
                 <RiseSheet className="bg-night/95">
                     <Marquee
-                        className="border-b border-line py-6 md:py-8"
+                        className="border-b border-line py-4 md:py-5"
                         items={focus.map((f) => (
-                            <span key={f} className="font-wide whitespace-nowrap text-[clamp(1.6rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.02em] text-ink/90">
+                            <span key={f} className="font-semiwide whitespace-nowrap text-[clamp(1.15rem,2.6vw,2rem)] font-bold tracking-[-0.01em] text-ink/85">
                                 {f}
                             </span>
                         ))}
@@ -40,10 +40,10 @@ export default function Home() {
                     <About />
                     <Experience />
                     <Projects />
+                    <Skills />
                     <Videos />
                     <RoadmapBand />
                     <Writing />
-                    <Skills />
                     <Contact />
                 </RiseSheet>
             </main>

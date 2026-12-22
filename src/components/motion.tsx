@@ -241,7 +241,7 @@ export function Marquee({ items, speed = 2.2, className = "" }: { items: ReactNo
             {items.map((it, i) => (
                 <span key={i} className="flex items-center">
                     {it}
-                    <svg aria-hidden viewBox="0 0 24 24" className="mx-6 h-4 w-4 shrink-0 text-ember md:mx-10 md:h-5 md:w-5">
+                    <svg aria-hidden viewBox="0 0 24 24" className="mx-5 h-3 w-3 shrink-0 text-ember md:mx-7 md:h-3.5 md:w-3.5">
                         <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="currentColor" />
                     </svg>
                 </span>
