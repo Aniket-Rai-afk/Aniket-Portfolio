@@ -36,7 +36,7 @@ export const jobs: Job[] = [
     roles: [
       {
         title: "AI Security Engineer",
-        dates: "Now",
+        dates: "Oct 2026 – present",
         current: true,
         points: [
           "Built a Python and FastAPI pipeline that ingests Wazuh alerts, removes duplicates and uses AI agents to triage events and group them into incident timelines for analysts.",
@@ -48,7 +48,7 @@ export const jobs: Job[] = [
       },
       {
         title: "Cybersecurity Engineer",
-        dates: "Nov 2025",
+        dates: "Nov 2025 – Oct 2026",
         points: [
           "Deployed Wazuh SIEM across four production hosts and tested custom detection rules for Kafka, Redis, Docker and SSRF.",
           "Investigated a Kafka Connect SSRF incident through log analysis, mapped it to MITRE ATT&CK and documented the timeline and remediation for management.",

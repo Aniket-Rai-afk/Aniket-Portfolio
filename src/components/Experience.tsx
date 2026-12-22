@@ -24,7 +24,7 @@ export function Experience() {
                                             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                                                 <p className={`text-lg font-semibold ${tone}`}>{role.title}</p>
                                                 <p className="font-mono text-sm text-muted">
-                                                    {role.current ? "Current role" : job.roles.length > 1 ? `From ${role.dates}` : role.dates}
+                                                    {role.dates}
                                                 </p>
                                             </div>
                                             <ul className="mt-4 space-y-2.5">
